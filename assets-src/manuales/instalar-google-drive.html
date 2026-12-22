@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Cómo instalar Google Drive en la computadora</title>
+<style>
+@page { size: A4; margin: 13mm 15mm 14mm; }
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", "Inter", "DejaVu Sans", Arial, sans-serif; font-size: 11.5pt; line-height: 1.35; color: #1f1f1f; margin: 0; }
+h1 { font-size: 20pt; margin: 0 0 4px; color: #cd0001; }
+.sub { font-size: 13pt; color: #555; margin: 0 0 12px; }
+h2 { font-size: 17pt; margin: 12px 0 6px; padding: 3px 12px; background: #fff3f3; border-left: 6px solid #cd0001; break-after: avoid; }
+h2 .n { color: #cd0001; margin-right: 6px; }
+ol { padding-left: 0; list-style: none; counter-reset: paso; margin: 0; }
+ol > li { counter-increment: paso; position: relative; padding-left: 42px; margin: 0 0 5px; break-inside: avoid; }
+ol > li::before { content: counter(paso); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; background: #cd0001; color: #fff; font-weight: 700; text-align: center; line-height: 32px; font-size: 13pt; }
+.btn { display: inline-block; padding: 1px 10px; border: 1.5px solid #1a73e8; border-radius: 6px; color: #1a73e8; font-weight: 600; background: #f3f8ff; white-space: nowrap; }
+.btn.azul { background: #1a73e8; color: #fff; }
+.txt { font-family: Consolas, "DejaVu Sans Mono", monospace; background: #f1f1f1; padding: 1px 8px; border-radius: 4px; font-size: 12.5pt; white-space: nowrap; }
+.nota { border: 2px solid #f3d19c; background: #fffaf0; border-radius: 8px; padding: 10px 14px; margin: 12px 0; break-inside: avoid; }
+.ojo { border: 2px solid #cd0001; background: #fff6f6; border-radius: 8px; padding: 8px 14px; margin: 8px 0; break-inside: avoid; }
+.ojo strong:first-child, .nota strong:first-child { display: block; margin-bottom: 2px; }
+.cuenta { border: 2px dashed #999; border-radius: 8px; padding: 8px 14px; margin: 10px 0; }
+.linea { display: inline-block; border-bottom: 1.5px solid #333; width: 200px; height: 1.2em; vertical-align: bottom; }
+.camino { font-weight: 600; }
+table.prob { width: 100%; border-collapse: collapse; font-size: 12.5pt; }
+table.prob td { border: 1px solid #ddd; padding: 8px 10px; vertical-align: top; }
+table.prob td:first-child { width: 38%; font-weight: 600; background: #fafafa; }
+table.prob tr { break-inside: avoid; }
+.page-break { break-before: page; }
+.drive-ico { display: inline-block; width: 22px; height: 19px; vertical-align: -3px; }
+.prob-list { margin: 0; padding-left: 20px; } .prob-list li { margin-bottom: 3px; }
+.cuenta-ok { margin: 10px 0; font-size: 12.5pt; }
+</style></head>
+<body>
+<h1>Instalar Google Drive para Mei Hua</h1>
+<p class="sub">Para que Mei Hua guarde sus copias de seguridad en Google Drive y reciba las actualizaciones. Se hace una sola vez.</p>
+
+<p class="cuenta-ok">Cuenta de Google de la escuela: <b>meihuakungfu.auto@gmail.com</b></p>
+
+<h2><span class="n">1</span> Instalar</h2>
+<ol>
+  <li>Entrá a <span class="txt">google.com/drive/download</span> y hacé clic en <span class="btn azul">Descargar Drive para computadoras</span>.</li>
+  <li>Abrí el archivo descargado (<span class="txt">GoogleDriveSetup.exe</span>), aceptá el permiso de Windows y hacé clic en <span class="btn azul">Instalar</span>.</li>
+  <li>Al terminar, hacé clic en <span class="btn azul">Iniciar sesión con el navegador</span> y entrá con la cuenta de la escuela (<b>meihuakungfu.auto@gmail.com</b>). Si pregunta si descargaste Drive desde google.com, confirmá con <span class="btn">Iniciar sesión</span>.</li>
+</ol>
+
+<h2><span class="n">2</span> Comprobar</h2>
+<ol>
+  <li>En el Explorador de archivos tiene que aparecer <b>Google Drive (G:)</b>, y adentro <b>Mi unidad › Mei Hua</b>.</li>
+</ol>
+
+<div class="ojo"><strong>No cambiar</strong>
+<ul style="margin:4px 0 0; padding-left: 20px">
+<li>Google Drive tiene que quedar <b>siempre abierto</b> (arranca solo con Windows).</li>
+<li>En sus preferencias, dejá <b>«Transmitir archivos»</b>, no «Duplicar archivos»: Mei Hua usa la unidad <b>G:</b>.</li>
+<li><b>No borres ni muevas</b> nada de la carpeta Mei Hua: ahí están las copias y las actualizaciones.</li>
+</ul></div>
+
+<h2><span class="n">3</span> Conectar Mei Hua <span style="font-weight:400;font-size:12pt;color:#555">(solo en una computadora nueva)</span></h2>
+<ol>
+  <li>En Mei Hua: <b>Configuración › Copias de seguridad › Google Drive</b> › <span class="btn">Elegir carpeta de Google Drive…</span></li>
+  <li>Elegí <b>G:\Mi unidad\Mei Hua</b> y hacé clic en <span class="btn azul">Seleccionar carpeta</span>. Mei Hua confirma con «Listo: la copia se guardó en la carpeta de Google Drive».</li>
+</ol>
+
+<h2><span class="n">4</span> Si algo no sale</h2>
+<ul class="prob-list">
+<li><b>No aparece G: o Mei Hua dice «no se encuentra la carpeta»:</b> Google Drive está cerrado. Abrilo desde el menú Inicio y esperá un minuto; si sigue igual, reiniciá la computadora.</li>
+<li><b>La unidad tiene otra letra (H:, por ejemplo):</b> elegí la carpeta Mei Hua dentro de esa unidad.</li>
+<li><b>Drive pide iniciar sesión de nuevo:</b> hacé clic en su ícono (triángulo de colores, junto a la hora) y entrá con la cuenta de la escuela.</li>
+</ul>
+
+</body></html>

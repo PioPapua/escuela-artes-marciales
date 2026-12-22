@@ -1,0 +1,82 @@
+{
+  "name": "escuela-artes-marciales",
+  "version": "1.2.0",
+  "description": "Gestión de la escuela de artes marciales Mei Hua",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on tcp:5199 && cross-env VITE_DEV_SERVER_URL=http://localhost:5199 node scripts/electron.js\"",
+    "build": "vite build",
+    "start": "vite build && node scripts/electron.js",
+    "test": "node --test test/names.test.js test/db.test.js test/mailer.test.js test/legajo.test.js test/tablesort.test.mjs test/search.test.mjs test/exam-sheets.test.js test/updater.test.js",
+    "dist:win": "vite build && electron-builder --win --x64",
+    "dist:linux": "vite build && electron-builder --linux",
+    "dist:win-zip": "vite build && electron-builder --win zip --x64 -c.win.signAndEditExecutable=false",
+    "publicar": "node scripts/publicar-actualizacion.js",
+    "bench": "node bench/bench.js",
+    "bench:compare": "node bench/compare.js",
+    "bench:equivalence": "node bench/equivalence.js --b ."
+  },
+  "author": "Escuela",
+  "dependencies": {
+    "nodemailer": "^6.10.1",
+    "sql.js": "^1.16.0",
+    "tesseract.js": "^5.1.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "concurrently": "^9.2.5",
+    "cross-env": "^7.0.3",
+    "electron": "^37.10.3",
+    "electron-builder": "^26.18.0",
+    "mailparser": "^3.14.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "smtp-server": "^3.21.4",
+    "vite": "^6.4.6",
+    "wait-on": "^8.0.5"
+  },
+  "productName": "Mei Hua",
+  "private": true,
+  "build": {
+    "appId": "ar.meihua.gestion",
+    "productName": "Mei Hua",
+    "files": [
+      "electron/**",
+      "dist/**",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Mei Hua",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "artifactName": "Mei Hua - Instalador ${version}.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "icon": "build/icon.png"
+    },
+    "asar": false
+  }
+}

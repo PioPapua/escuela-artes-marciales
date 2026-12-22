@@ -1,0 +1,18 @@
+Modelos de certificado de examen.
+- faja-color-original.jpg / faja-negra-original.jpg: los modelos tal como los pasó la escuela.
+- electron/certs/faja-color.jpg se generó a partir del original de color con:
+    python3 limpiar-faja-color.py faja-color-original.jpg paso1.jpg          (borra los datos de ejemplo y redibuja los puntos)
+    python3 limpiar-firmas-faja-color.py paso1.jpg ../../electron/certs/faja-color.jpg   (quita el fondo blanco de las firmas)
+- electron/certs/faja-negra.jpg se generó a partir del original de faja negra con:
+    python3 limpiar-faja-negra.py faja-negra-original.jpg ../../electron/certs/faja-negra.jpg
+  (quita el maestro del centro y su línea, cambia el de la derecha por Prof. Santiago Assad y corrige el último renglón)
+- faja-color-limpio.jpg / faja-negra-limpio.jpg: el resultado de los pasos anteriores, en su tamaño original.
+  Las imágenes de electron/certs están ampliadas a 300 ppp para la hoja en que se imprimen:
+    python3 ampliar-300dpi.py faja-color-limpio.jpg ../../electron/certs/faja-color.jpg A4
+    python3 ampliar-300dpi.py faja-negra-limpio.jpg ../../electron/certs/faja-negra.jpg A3 suave
+  («suave»: enfoque leve, para no realzar el ruido de compresión alrededor de los textos)
+  (si se vuelve a correr un script de limpieza, guardar su salida como *-limpio.jpg y después ampliar)
+- Después de ampliar la de faja negra, se limpia el ruido del fondo de los nombres de abajo (Shifu Diego M. González y
+  Prof. Santiago Assad):
+    python3 limpiar-ruido-firmas-negra.py ../../electron/certs/faja-negra.jpg ../../electron/certs/faja-negra.jpg
+  (la copia anterior a esta limpieza no se guarda acá: si se vuelve a ampliar, correr este paso de nuevo)

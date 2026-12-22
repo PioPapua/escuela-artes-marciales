@@ -1,0 +1,16 @@
+node_modules/
+dist/
+release/
+
+# Datos y credenciales: nunca en el repositorio
+*.sqlite
+*.sqlite-*
+.env
+*.env
+
+# Archivos privados de la escuela (firma, sello y certificados con firmas).
+# Están en el Drive privado; ver «Archivos privados» en el README.
+electron/firma.png
+electron/sello.png
+electron/certs/*.jpg
+assets-src/certificados/*.jpg

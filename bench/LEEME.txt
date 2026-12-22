@@ -1,0 +1,32 @@
+Medición de rendimiento y comparación entre versiones
+====================================================
+
+Estas herramientas no forman parte del programa instalado: sirven para medir la velocidad de la capa de datos y
+para comprobar que un cambio no altera el funcionamiento.
+
+Base de prueba (fixture.js)
+  Base inventada con el volumen de ~1 año de uso: ~600 alumnos, ~52.000 asistencias, ~5.400 pagos, exámenes,
+  seminarios y torneos. Siempre genera los mismos datos (semilla fija). Representa una base de una versión anterior:
+  no trae los índices que agrega el código nuevo al abrirla.
+
+1) Medir la versión actual
+     npm run bench
+   Muestra, por operación (las que usan las pantallas), la mediana en milisegundos.
+
+2) Comparar dos versiones (la anterior contra la nueva)
+   Antes de hacer cambios, guardar una copia del proyecto (sin node_modules), por ejemplo en ../mei-hua-anterior,
+   y enlazarle las dependencias:
+     rsync -a --exclude node_modules --exclude release --exclude dist ./ ../mei-hua-anterior/
+     ln -s "$PWD/node_modules" ../mei-hua-anterior/node_modules
+   Después de los cambios:
+     npm run bench:compare -- --a ../mei-hua-anterior
+   Ejecuta las mediciones de ambas versiones alternadamente (3 rondas) y muestra cuántas veces más rápida o más
+   lenta es la nueva en cada operación. Diferencias menores al 15% se informan como «igual» (son ruido).
+
+3) Comprobar que funciona exactamente igual
+     npm run bench:equivalence -- --a ../mei-hua-anterior
+   Ejecuta en las dos versiones la misma secuencia de más de 6.000 llamadas (lecturas y escrituras: altas, bajas,
+   pagos, asistencia, exámenes, seminarios, torneos, configuración y casos borde) y compara cada respuesta, cada
+   mensaje de error y el contenido final de todas las tablas. Termina con «Idénticas» o lista las diferencias.
+     npm run bench:equivalence -- --a ../mei-hua-anterior --db <copia de una base real>
+   Lo mismo sobre una copia de otra base (por ejemplo, la de la escuela), solo con lecturas.
